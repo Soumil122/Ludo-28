@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo X</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background Scenery -->
+        <div class="background-overlay"></div>
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="glass-panel">
+                <h1 class="logo-text">LUDO <span class="x-accent">X</span></h1>
+                <div class="input-group">
+                    <input type="text" id="player-name-input" placeholder="Enter Player 1 Name" maxlength="15">
+                </div>
+                <div class="mode-selection">
+                    <p>Start Game</p>
+                    <div class="button-grid">
+                        <button class="mode-btn" data-players="4" style="grid-column: span 3;">Start 4 Player Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-layout">
+                <div class="sidebar left">
+                    <div id="current-player-info" class="glass-panel">
+                        <div class="player-indicator">
+                            <span id="player-turn-name">Player 1</span>
+                            <div id="turn-color-dot"></div>
+                        </div>
+                        <div class="dice-container">
+                            <div id="dice" class="dice">
+                                <div class="dice-face face-1"></div>
+                            </div>
+                            <button id="roll-btn" class="neon-btn">ROLL DICE</button>
+                        </div>
+                        <div id="game-status">Roll the dice!</div>
+                    </div>
+                </div>
+
+                <div class="board-wrapper">
+                    <canvas id="ludo-board"></canvas>
+                </div>
+
+                <div class="sidebar right">
+                    <div class="glass-panel scoreboard">
+                        <h3>Leaderboard</h3>
+                        <ul id="leaderboard-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                    <div class="button-group">
+                        <button id="fullscreen-btn" class="neon-btn">Full Screen</button>
+                        <button id="restart-btn" class="neon-btn secondary">Quit Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Winner Modal -->
+        <div id="winner-modal" class="modal">
+            <div class="glass-panel modal-content">
+                <h2 id="winner-text">PLAYER 1 WINS!</h2>
+                <button id="play-again-btn" class="neon-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
